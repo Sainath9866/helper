@@ -5,7 +5,18 @@ def generate_time_sequence():
     """Generate time sequence from 9:15 to 15:30 with 5-minute intervals, skipping specified times"""
     
     # Times to skip
-    skip_times = ['11-30', '12-15', '12-25', '12-45', '13-10', '13-30', '13-45', '14-00', '14-05', '14-50', '15-15']
+    skip_times = [
+    '10:00',
+    '11:40','11:50',
+    '12:20','12:25','12:45',
+    '13:20'
+]
+
+
+
+    
+    # Convert skip times to HH-MM format
+    skip_times = [t.replace(':', '-') for t in skip_times]
     
     # Generate all times from 9:15 to 15:30 with 5-minute intervals
     start_time = datetime.strptime('09:15', '%H:%M')
@@ -67,7 +78,7 @@ def rename_files():
     renamed_count = 0
     
     for i, (old_file, time_str) in enumerate(zip(png_files, time_sequence)):
-        new_name = f"19-08-2025 KPITTECH 1160 {time_str}.png"
+        new_name = f"15-09-2025 KPITTECH 1280 {time_str}.png"
         old_path = os.path.join(current_dir, old_file)
         new_path = os.path.join(current_dir, new_name)
         
